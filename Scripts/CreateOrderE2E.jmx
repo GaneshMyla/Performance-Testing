@@ -1,0 +1,1065 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Titan_OMOC_PT">
+      <boolProp name="TestPlan.serialize_threadgroups">true</boolProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+    </TestPlan>
+    <hashTree>
+      <CounterConfig guiclass="CounterConfigGui" testclass="CounterConfig" testname="Counter">
+        <stringProp name="CounterConfig.start">001</stringProp>
+        <stringProp name="CounterConfig.end">999999</stringProp>
+        <stringProp name="CounterConfig.incr">1</stringProp>
+        <stringProp name="CounterConfig.name">OrderNUMBER</stringProp>
+        <stringProp name="CounterConfig.format"></stringProp>
+        <boolProp name="CounterConfig.per_user">false</boolProp>
+      </CounterConfig>
+      <hashTree/>
+      <CounterConfig guiclass="CounterConfigGui" testclass="CounterConfig" testname="Create_Order_PhoneNum" enabled="true">
+        <stringProp name="CounterConfig.start">1234567890</stringProp>
+        <stringProp name="CounterConfig.end">6666111122</stringProp>
+        <stringProp name="CounterConfig.incr">2</stringProp>
+        <stringProp name="CounterConfig.name">Phone_No</stringProp>
+        <stringProp name="CounterConfig.format"></stringProp>
+        <boolProp name="CounterConfig.per_user">false</boolProp>
+      </CounterConfig>
+      <hashTree/>
+      <CounterConfig guiclass="CounterConfigGui" testclass="CounterConfig" testname="OrderNumber" enabled="false">
+        <stringProp name="CounterConfig.start">123456789</stringProp>
+        <stringProp name="CounterConfig.end">999888777</stringProp>
+        <stringProp name="CounterConfig.incr">1</stringProp>
+        <stringProp name="CounterConfig.name">OrderNum</stringProp>
+        <stringProp name="CounterConfig.format"></stringProp>
+        <boolProp name="CounterConfig.per_user">false</boolProp>
+      </CounterConfig>
+      <hashTree/>
+      <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="Gobal Data" enabled="true">
+        <collectionProp name="Arguments.arguments">
+          <elementProp name="baseUrl" elementType="Argument">
+            <stringProp name="Argument.name">baseUrl</stringProp>
+            <stringProp name="Argument.value">titan-preprod-1.oms.supply-chain.ibm.com</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="Username" elementType="Argument">
+            <stringProp name="Argument.name">Username</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="password" elementType="Argument">
+            <stringProp name="Argument.name">password</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="AirwayBillNo" elementType="Argument">
+            <stringProp name="Argument.name">AirwayBillNo</stringProp>
+            <stringProp name="Argument.value">100000332</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+        </collectionProp>
+      </Arguments>
+      <hashTree/>
+      <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV Data Set Config" enabled="true">
+        <stringProp name="filename">D:/Install/jmeter/apache-jmeter-5.6.3/bin/itemID,PinCode,Shipnode.txt</stringProp>
+        <stringProp name="fileEncoding">UTF-8</stringProp>
+        <stringProp name="variableNames">itemID,PinCode,Shipnode</stringProp>
+        <boolProp name="ignoreFirstLine">true</boolProp>
+        <stringProp name="delimiter">,</stringProp>
+        <boolProp name="quotedData">false</boolProp>
+        <boolProp name="recycle">true</boolProp>
+        <boolProp name="stopThread">false</boolProp>
+        <stringProp name="shareMode">shareMode.all</stringProp>
+      </CSVDataSet>
+      <hashTree/>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Pre-req" enabled="true">
+        <stringProp name="TestPlan.comments">This will update the inventory before running the Perf test. </stringProp>
+        <intProp name="ThreadGroup.num_threads">1</intProp>
+        <intProp name="ThreadGroup.ramp_time">1</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Auth_Token" enabled="true">
+          <stringProp name="HTTPSampler.domain">titan-preprod-1.oms.supply-chain.ibm.com</stringProp>
+          <stringProp name="HTTPSampler.port">443</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/smcfs/restapi/invoke/login</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+    &quot;LoginID&quot;: &quot;admin&quot;,&#xd;
+    &quot;Password&quot;: &quot;password&quot;&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="JSON Extractor" enabled="true">
+            <stringProp name="JSONPostProcessor.referenceNames">userToken</stringProp>
+            <stringProp name="JSONPostProcessor.jsonPathExprs">$.UserToken</stringProp>
+            <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+          </JSONPostProcessor>
+          <hashTree/>
+          <BeanShellPostProcessor guiclass="TestBeanGUI" testclass="BeanShellPostProcessor" testname="BeanShell PostProcessor" enabled="true">
+            <boolProp name="resetInterpreter">false</boolProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="script">String userToken = vars.get(&quot;userToken&quot;); // Get extracted value
+props.put(&quot;globalUserToken&quot;, userToken);  // Store it in JMeter Properties
+
+</stringProp>
+          </BeanShellPostProcessor>
+          <hashTree/>
+        </hashTree>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="false">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+          <collectionProp name="HeaderManager.headers">
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Content-Type</stringProp>
+              <stringProp name="Header.value">application/json</stringProp>
+            </elementProp>
+          </collectionProp>
+        </HeaderManager>
+        <hashTree/>
+      </hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Serviceablity(1-5 item combo)" enabled="false">
+        <intProp name="ThreadGroup.num_threads">1</intProp>
+        <intProp name="ThreadGroup.ramp_time">1</intProp>
+        <longProp name="ThreadGroup.duration">10</longProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Serviceability" enabled="true">
+          <stringProp name="HTTPSampler.domain">titan-preprod-1.oms.supply-chain.ibm.com</stringProp>
+          <stringProp name="HTTPSampler.port">443</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/smcfs/restapi/executeFlow/TITAN_SFCC_FindInventory?_loginid=admin&amp;_token=${__P(globalUserToken)}</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">${FinalXML}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/xml</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+          <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="JSR223 PreProcessor" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script">import java.io.*;
+import java.util.*;
+
+// Define CSV file paths
+String itemCsvFile = &quot;C:\\Users\\Admin\\Desktop\\Sheetal\\Springboot\\backend\\testdata.csv&quot;;
+String zipCodeCsvFile = &quot;D:\\Titan\\Titan_Perf\\POSTCODE.csv&quot;;
+
+// Read item CSV file
+List&lt;String&gt; itemLines = new ArrayList&lt;&gt;();
+BufferedReader itemReader = new BufferedReader(new FileReader(itemCsvFile));
+String line;
+while ((line = itemReader.readLine()) != null) {
+    itemLines.add(line);
+}
+itemReader.close();
+
+// Remove header if present
+if (!itemLines.isEmpty() &amp;&amp; itemLines.get(0).startsWith(&quot;ITEM_ID&quot;)) {
+    itemLines.remove(0);
+}
+
+// Read ZIP Code CSV file
+List&lt;String&gt; zipCodes = new ArrayList&lt;&gt;();
+BufferedReader zipReader = new BufferedReader(new FileReader(zipCodeCsvFile));
+while ((line = zipReader.readLine()) != null) {
+    zipCodes.add(line);
+}
+zipReader.close();
+
+// Remove header if present
+if (!zipCodes.isEmpty() &amp;&amp; zipCodes.get(0).startsWith(&quot;ZIP_CODE&quot;)) {
+    zipCodes.remove(0);
+}
+
+// Initialize random object
+Random random = new Random();
+
+// Select a random ZIP Code
+String selectedZipCode = zipCodes.get(random.nextInt(zipCodes.size())).trim();
+
+// Generate a random number of PromiseLines (1 to 10)
+int inputValue = 7;
+log.info(&quot;inputValue: &quot; + inputValue);
+
+int maxLines;
+int lowerBound;
+
+if (inputValue &lt;= 5) {
+    maxLines = random.nextInt(5) + 1;
+    lowerBound = 1;
+} else if (inputValue &lt;= 7) {
+    maxLines = random.nextInt(3) + 5;
+    lowerBound = 5;
+} else {
+    maxLines = random.nextInt(4) + 7;
+    lowerBound = 7;
+}
+
+// Construct XML structure
+StringBuilder xmlOutput = new StringBuilder();
+xmlOutput.append(&quot;&lt;TITAN_FindInventory&gt;\n&quot;);
+xmlOutput.append(&quot;\t&lt;Promise BrandCode=\&quot;TQ\&quot;&gt;\n&quot;);
+xmlOutput.append(&quot;\t\t&lt;ShipToAddress Country=\&quot;IN\&quot; ZipCode=\&quot;&quot;).append(selectedZipCode).append(&quot;\&quot;/&gt;\n&quot;);
+xmlOutput.append(&quot;\t\t&lt;PromiseLines&gt;\n&quot;);
+
+log.info(&quot;Selected ZIP Code: &quot; + selectedZipCode);
+log.info(&quot;Lower Bound: &quot; + lowerBound);
+log.info(&quot;Max Lines: &quot; + maxLines);
+
+for (int i = lowerBound; i &lt;= maxLines; i++) {
+    // Pick a random item from CSV
+    String randomLine = itemLines.get(random.nextInt(itemLines.size()));
+    String[] parts = randomLine.split(&quot;,&quot;);
+
+    String itemId = parts[0].trim();
+    String itemPrice = parts[1].trim();
+
+    // Append PromiseLine with random item &amp; price
+    xmlOutput.append(&quot;\t\t\t&lt;PromiseLine Engraving=\&quot;N\&quot;&quot;)
+            .append(&quot; ItemID=\&quot;&quot;).append(itemId).append(&quot;\&quot;&quot;)
+            .append(&quot; ItemPrice=\&quot;&quot;).append(itemPrice).append(&quot;\&quot;&quot;)
+            .append(&quot; LineId=\&quot;&quot;).append(i).append(&quot;\&quot;&quot;)
+            .append(&quot; ProductType=\&quot;JEWELLERY\&quot;&quot;)
+            .append(&quot; RequiredQty=\&quot;1\&quot;/&gt;\n&quot;);
+}
+
+xmlOutput.append(&quot;\t\t&lt;/PromiseLines&gt;\n&quot;);
+xmlOutput.append(&quot;\t&lt;/Promise&gt;\n&quot;);
+xmlOutput.append(&quot;&lt;/TITAN_FindInventory&gt;&quot;);
+
+// Store the generated XML in a JMeter variable
+vars.put(&quot;FinalXML&quot;, xmlOutput.toString());
+
+// Log output for debugging
+log.info(&quot;Generated XML:\n&quot; + xmlOutput.toString());
+</stringProp>
+          </JSR223PreProcessor>
+          <hashTree/>
+        </hashTree>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Constant Timer" enabled="false">
+          <stringProp name="ConstantTimer.delay">300</stringProp>
+        </ConstantTimer>
+        <hashTree/>
+      </hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="FindInventory" enabled="false">
+        <intProp name="ThreadGroup.num_threads">1</intProp>
+        <intProp name="ThreadGroup.ramp_time">1</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">5</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="FindInventory" enabled="true">
+          <stringProp name="HTTPSampler.domain">titan-preprod-1.oms.supply-chain.ibm.com</stringProp>
+          <stringProp name="HTTPSampler.port">443</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/smcfs/restapi/executeFlow/Titan_FindInventory_API?_loginid=admin&amp;_token=${__P(globalUserToken)}</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value"> ${FinalXML}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/xml</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+          <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="JSR223 PreProcessor" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script">import java.io.*
+import java.util.*
+
+// Define CSV file paths
+String itemCsvFile = &quot;C:\\Users\\Admin\\Desktop\\Sheetal\\Springboot\\backend\\testdata.csv&quot;;  // ItemID list
+String zipCodeCsvFile = &quot;D:\\Titan\\Titan_Perf\\POSTCODE.csv&quot;;  // ZIP Code list
+
+// Read items from CSV
+List&lt;String&gt; itemLines = new ArrayList&lt;&gt;()
+BufferedReader itemReader = new BufferedReader(new FileReader(itemCsvFile))
+String line
+while ((line = itemReader.readLine()) != null) {
+    itemLines.add(line)
+}
+itemReader.close()
+
+// Remove header if present
+if (!itemLines.isEmpty() &amp;&amp; itemLines.get(0).startsWith(&quot;ITEM_ID&quot;)) {
+    itemLines.remove(0)
+}
+
+// Read ZIP Codes from CSV
+List&lt;String&gt; zipCodes = new ArrayList&lt;&gt;()
+BufferedReader zipReader = new BufferedReader(new FileReader(zipCodeCsvFile))
+while ((line = zipReader.readLine()) != null) {
+    zipCodes.add(line)
+}
+zipReader.close()
+
+// Remove header if present
+if (!zipCodes.isEmpty() &amp;&amp; zipCodes.get(0).startsWith(&quot;ZIP_CODE&quot;)) {
+    zipCodes.remove(0)
+}
+
+// Initialize random selection
+Random random = new Random()
+
+// Select a random ZIP Code
+String selectedZipCode = zipCodes.get(random.nextInt(zipCodes.size())).trim()
+
+// Generate a random number of PromiseLines (1 to 10)
+int numLines = random.nextInt(4) + 2  // Random 2-5 PromiseLines
+
+// Construct XML
+StringBuilder xmlOutput = new StringBuilder()
+ 
+xmlOutput.append(&quot;&lt;Promise OrganizationCode=&apos;TITAN&apos; CheckInventory=&apos;Y&apos; DetermineCarrierService=&apos;N&apos; FulfillmentType=&apos;TCI_JEWEL&apos; SourcingClassification=&apos;03&apos;&gt;\n&quot;)
+xmlOutput.append(&quot;\t&lt;ShipToAddress Country=&apos;IN&apos; ZipCode=&apos;&quot;).append(selectedZipCode).append(&quot;&apos;&gt;\n&quot;)
+xmlOutput.append(&quot;\t&lt;/ShipToAddress&gt;\n&quot;)
+xmlOutput.append(&quot;\t&lt;PromiseLines&gt;\n&quot;)
+
+log.info(&quot;Selected ZIP Code: &quot; + selectedZipCode)
+log.info(&quot;Number of PromiseLines: &quot; + numLines)
+
+for (int i = 1; i &lt;= numLines; i++) {
+    // Pick a random item from CSV
+    String randomLine = itemLines.get(random.nextInt(itemLines.size()))
+    String[] parts = randomLine.split(&quot;,&quot;)
+
+    String itemId = parts[0].trim()
+    String productClass = &quot;FQ&quot;  // Assuming a fixed product class
+
+    // Append PromiseLine
+    xmlOutput.append(&quot;\t\t&lt;PromiseLine LineId=&apos;&quot;).append(i).append(&quot;&apos;&quot;)
+            .append(&quot; ItemID=&apos;&quot;).append(itemId).append(&quot;&apos;&quot;)
+            .append(&quot; ProductClass=&apos;&quot;).append(productClass).append(&quot;&apos;&quot;)
+            .append(&quot; RequiredQty=&apos;1&apos;&quot;)
+            .append(&quot; UnitOfMeasure=&apos;EACH&apos;/&gt;\n&quot;)
+}
+
+xmlOutput.append(&quot;\t&lt;/PromiseLines&gt;\n&quot;)
+xmlOutput.append(&quot;&lt;/Promise&gt;&quot;)
+
+// Store generated XML in a JMeter variable
+vars.put(&quot;FinalXML&quot;, xmlOutput.toString())
+
+// Log output for debugging
+log.info(&quot;Generated XML:\n&quot; + xmlOutput.toString())
+</stringProp>
+          </JSR223PreProcessor>
+          <hashTree/>
+        </hashTree>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <DebugSampler guiclass="TestBeanGUI" testclass="DebugSampler" testname="Debug Sampler" enabled="true">
+          <boolProp name="displayJMeterProperties">false</boolProp>
+          <boolProp name="displayJMeterVariables">true</boolProp>
+          <boolProp name="displaySystemProperties">false</boolProp>
+        </DebugSampler>
+        <hashTree/>
+        <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Constant Timer" enabled="false">
+          <stringProp name="ConstantTimer.delay">300</stringProp>
+        </ConstantTimer>
+        <hashTree/>
+      </hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Create order">
+        <intProp name="ThreadGroup.num_threads">10</intProp>
+        <intProp name="ThreadGroup.ramp_time">1</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+          <collectionProp name="HeaderManager.headers">
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Content-Type</stringProp>
+              <stringProp name="Header.value">application/xml</stringProp>
+            </elementProp>
+          </collectionProp>
+        </HeaderManager>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Create_Order" enabled="true">
+          <stringProp name="HTTPSampler.domain">titan-preprod-1.oms.supply-chain.ibm.com</stringProp>
+          <stringProp name="HTTPSampler.port">443</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/smcfs/restapi/executeFlow/PutCreateOrderMessage?_loginid=admin&amp;_token=${__P(globalUserToken)}</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">&lt;Order BuyerUserId=&quot;Gold${__time(,Mail)}@Gmail.com&quot; CustomerPhoneNo=&quot;${Phone_No}&quot; EnteredBy=&quot;NA&quot; EntryType=&quot;SFCC&quot; OrderDate=&quot;2025-03-15T06:40:48.000Z&quot; OrderNo=&quot;Test${__time(${__time(dd/MM/yyyy)},)}${OrderNUMBER}&quot; SearchCriteria1=&quot;&quot; SellerOrganizationCode=&quot;TITAN-JEWELLERY&quot;&gt;&#xd;
+	&lt;PriceInfo Currency=&quot;INR&quot;/&gt;&#xd;
+	&lt;CustomAttributes Decimal1=&quot;0.00&quot; Decimal3=&quot;0.00&quot; Decimal4=&quot;17564.00&quot; Decimal5=&quot;17564.00&quot;/&gt;&#xd;
+	&lt;Extn ExtnBrand=&quot;TQ&quot; ExtnChannel=&quot;WEB&quot; ExtnCountryCode=&quot;+91&quot; ExtnCustomerNo=&quot;${Phone_No}&quot; ExtnEncircleNo=&quot;1234567891&quot; ExtnGoldRate=&quot;8120&quot; ExtnIsEndlessAisleOrder=&quot;N&quot;/&gt;&#xd;
+	&lt;PersonInfoShipTo AddressID=&quot;53ead05ccdyg4a5b86c72dba2ee8&quot; AddressLine1=&quot;manyathvrheefefea tech park by bdbdbcnd&quot; City=&quot;BENGALURU Rular&quot; Country=&quot;IN&quot; DayPhone=&quot;9876543210&quot; EMailID=&quot;Gold${__time(,Mail)}@Gmail.com&quot; FirstName=&quot;test&quot; LastName=&quot;pt&quot; MobilePhone=&quot;${Phone_No}&quot; State=&quot;KA&quot; ZipCode=&quot;${PinCode}&quot;&gt;&#xd;
+		&lt;Extn ExtnCountryCode=&quot;+91&quot; ExtnStateName=&quot;KARNATAKA&quot;/&gt;&#xd;
+	&lt;/PersonInfoShipTo&gt;&#xd;
+	&lt;PersonInfoContact EMailID=&quot;Gold${__time(,Mail)}@Gmail.com&quot; FirstName=&quot;test&quot; LastName=&quot;pt&quot; MobilePhone=&quot;${Phone_No}&quot;&gt;&#xd;
+		&lt;Extn ExtnCountryCode=&quot;+91&quot;/&gt;&#xd;
+	&lt;/PersonInfoContact&gt;&#xd;
+	&lt;OrderLines&gt;&#xd;
+		&lt;OrderLine CarrierServiceCode=&quot;StandardDelivery&quot; DeliveryMethod=&quot;SHP&quot; FulfillmentType=&quot;TCI_JEWEL&quot; GiftFlag=&quot;N&quot; GiftWrap=&quot;N&quot; OrderedQty=&quot;1.0&quot; ReqDeliveryDate=&quot;2025-03-13T00:00:00.000Z&quot; ShipNode=&quot;${Shipnode}&quot; TransactionalLineId=&quot;32b6124cdf475ebt9505380c922&quot;&gt;&#xd;
+			&lt;Extn ExtnBrand=&quot;Tanishq&quot; ExtnCFAProdCode=&quot;73&quot; ExtnDeclaredValue=&quot;17564.00&quot; ExtnDiamondCaratage=&quot;0&quot; ExtnDiscountEligibleForEncircle=&quot;Y&quot; ExtnGoldKaratage=&quot;22&quot; ExtnGrossWeight=&quot;2&quot; ExtnImageURL=&quot;https://stg.tanishq.co.in/on/demandware.static/-/Sites-Tanishq-product-catalog/default/dwcfb7a56c/images/hi-res/${itemID}_1.jpg&quot; ExtnIsEngraveReq=&quot;N&quot; ExtnIsPickupFromStore=&quot;N&quot; ExtnIsPreOrderItem=&quot;N&quot; ExtnIsPriorityDelivery=&quot;N&quot; ExtnItemCode=&quot;&quot; ExtnLOB=&quot;JEWELLERY&quot; ExtnLotNo=&quot;3IA483941&quot; ExtnMakingCharges=&quot;0.00&quot; ExtnMakingChargesPercentage=&quot;0.00&quot; ExtnMakingChargesStudded=&quot;0&quot; ExtnMetalKaratage=&quot;22&quot; ExtnMetalRate=&quot;8120&quot; ExtnMetalValue=&quot;16240&quot; ExtnNetMetalWeight=&quot;2.0&quot; ExtnProductCollection=&quot;Gold Coins&quot; ExtnProductURL=&quot;https://stg.tanishq.co.in/product/2-gram-22-karat-gold-coin-with-lakshmi-motif-600105zicaap00.html?lang=en_IN&quot; ExtnSalesTax=&quot;3.00&quot; ExtnSellerLineNo=&quot;32b6124cdf475eb9505380c922&quot; ExtnShippingTax=&quot;0.00&quot; ExtnStoneValue=&quot;0&quot; ExtnWastageCharges=&quot;812&quot; ExtnWastagePercentage=&quot;5&quot; ExtnWebBrandCode=&quot;Tanishq&quot;&gt;&#xd;
+				&lt;TitanPaymentDetailList&gt;&#xd;
+					&lt;TitanPaymentDetail AmountPerLine=&quot;0&quot; AmountPerUnit=&quot;17564&quot; PaymentGateway=&quot;JusPay&quot; PaymentType=&quot;JUSPAY&quot; TransactionTimestamp=&quot;2025-03-07T06:40:48.000Z&quot;/&gt;&#xd;
+				&lt;/TitanPaymentDetailList&gt;&#xd;
+			&lt;/Extn&gt;&#xd;
+			&lt;CustomAttributes Decimal1=&quot;17564.00&quot; Decimal2=&quot;0.00&quot; Decimal4=&quot;17564.00&quot; Decimal5=&quot;17564.00&quot;/&gt;&#xd;
+			&lt;OrderLineReservations&gt;&#xd;
+				&lt;OrderLineReservation DemandType=&quot;RSRV_OPEN_ORDER.ex&quot; ItemID=&quot;${itemID}&quot; Node=&quot;${Shipnode}&quot; ProductClass=&quot;FQ&quot; Quantity=&quot;1&quot; RequestedReservationDate=&quot;2025-03-14&quot; ReservationID=&quot;a3f3c2f7-7695-445c-9779-bde51c8d3f66&quot; UnitOfMeasure=&quot;EACH&quot;/&gt;&#xd;
+			&lt;/OrderLineReservations&gt;&#xd;
+			&lt;Item ItemID=&quot;${itemID}&quot; ItemShortDesc=&quot;2 gram 22 Karat Gold Coin with Lakshmi Motif&quot; ProductClass=&quot;FQ&quot; UnitOfMeasure=&quot;EACH&quot;/&gt;&#xd;
+			&lt;PersonInfoShipTo AddressID=&quot;53ead05ccd4a5b86c72dba2ee8&quot; AddressLine1=&quot;manyathvreefefea tech park by bdbdbcnd&quot; City=&quot;BENGALURU URBAN&quot; Country=&quot;IN&quot; DayPhone=&quot;${Phone_No}&quot; EMailID=&quot;Gold${__time(,Mail)}@Gmail.com&quot; FirstName=&quot;Test&quot; LastName=&quot;PT&quot; MobilePhone=&quot;${Phone_No}&quot; State=&quot;KA&quot; ZipCode=&quot;${PinCode}&quot;&gt;&#xd;
+				&lt;Extn ExtnCountryCode=&quot;+91&quot; ExtnStateName=&quot;KARNATAKA&quot;/&gt;&#xd;
+			&lt;/PersonInfoShipTo&gt;&#xd;
+			&lt;LinePriceInfo IsLinePriceForInformationOnly=&quot;N&quot; IsPriceLocked=&quot;Y&quot; ListPrice=&quot;17564.00&quot; RetailPrice=&quot;17564.00&quot; UnitPrice=&quot;17564.00&quot;/&gt;&#xd;
+			&lt;LineCharges/&gt;&#xd;
+		&lt;/OrderLine&gt;&#xd;
+	&lt;/OrderLines&gt;&#xd;
+	&lt;PersonInfoBillTo AddressID=&quot;b40b669a0f43807583e2ad9052&quot; AddressLine1=&quot;manyathvreefefea tech park by bdbdbcnd&quot; City=&quot;BENGALURU URBAN&quot; Country=&quot;IN&quot; DayPhone=&quot;${Phone_No}&quot; EMailID=&quot;Gold${__time(,Mail)}@gmail.com&quot; FirstName=&quot;Test&quot; LastName=&quot;PT&quot; MobilePhone=&quot;1234567890&quot; State=&quot;KA&quot; ZipCode=&quot;${PinCode}&quot;&gt;&#xd;
+		&lt;Extn ExtnCountryCode=&quot;+91&quot; ExtnIPAddress=&quot;163.116.214.47&quot; ExtnLatitude=&quot;13.0895&quot; ExtnLongitude=&quot;80.2739&quot; ExtnStateName=&quot;KARNATAKA&quot;/&gt;&#xd;
+	&lt;/PersonInfoBillTo&gt;&#xd;
+	&lt;PaymentMethods&gt;&#xd;
+		&lt;PaymentMethod ChargeSequence=&quot;1&quot; MaxChargeLimit=&quot;17564.00&quot; PaymentReference1=&quot;jew-STGTQ15764-1&quot; PaymentReference2=&quot;25166e120892dcc4e08f26b780&quot; PaymentReference3=&quot;Tanishq&quot; PaymentReference4=&quot;JusPay&quot; PaymentReference5=&quot;2025-03-07T06:40:48.000Z&quot; PaymentReference6=&quot;STGTQ15764&quot; PaymentReference7=&quot;NB&quot; PaymentType=&quot;JUSPAY&quot; UnlimitedCharges=&quot;N&quot;&gt;&#xd;
+			&lt;PaymentDetailsList&gt;&#xd;
+				&lt;PaymentDetails AuthorizationID=&quot;25166e120892dcc4e08f26b780&quot; ChargeType=&quot;CHARGE&quot; ProcessedAmount=&quot;17564.00&quot; RequestAmount=&quot;17564.00&quot; RequestProcessed=&quot;Y&quot;/&gt;&#xd;
+			&lt;/PaymentDetailsList&gt;&#xd;
+			&lt;PersonInfoBillTo AddressID=&quot;b40b669a0f43807583e2ad9052&quot; AddressLine1=&quot;manyathvreefefea tech park by bdbdbcnd&quot; City=&quot;BENGALURU URBAN&quot; Country=&quot;IN&quot; DayPhone=&quot;${Phone_No}&quot; EMailID=&quot;Gold${__time(,Mail)}@gmail.com&quot; FirstName=&quot;Test&quot; LastName=&quot;PT&quot; State=&quot;KA&quot; ZipCode=&quot;${PinCode}&quot;&gt;&#xd;
+				&lt;Extn ExtnStateName=&quot;KARNATAKA&quot;/&gt;&#xd;
+			&lt;/PersonInfoBillTo&gt;&#xd;
+		&lt;/PaymentMethod&gt;&#xd;
+	&lt;/PaymentMethods&gt;&#xd;
+&lt;/Order&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+      </hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Downloaded at poss" enabled="false">
+        <intProp name="ThreadGroup.num_threads">1</intProp>
+        <intProp name="ThreadGroup.ramp_time">1</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+          <collectionProp name="HeaderManager.headers">
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Content-Type</stringProp>
+              <stringProp name="Header.value">application/xml</stringProp>
+            </elementProp>
+          </collectionProp>
+        </HeaderManager>
+        <hashTree/>
+        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV Data Set Config" enabled="false">
+          <stringProp name="filename">D:/Install/jmeter/apache-jmeter-5.6.3/bin/OrderNumber,ShipmentNumber,ShipNode.txt</stringProp>
+          <stringProp name="fileEncoding">UTF-8</stringProp>
+          <stringProp name="variableNames">OrderNumber,ShipmentNumber,ShipNode</stringProp>
+          <boolProp name="ignoreFirstLine">true</boolProp>
+          <stringProp name="delimiter">,</stringProp>
+          <boolProp name="quotedData">false</boolProp>
+          <boolProp name="recycle">true</boolProp>
+          <boolProp name="stopThread">false</boolProp>
+          <stringProp name="shareMode">shareMode.all</stringProp>
+        </CSVDataSet>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Downloaded at poss" enabled="false">
+          <stringProp name="HTTPSampler.domain">titan-preprod-1.oms.supply-chain.ibm.com</stringProp>
+          <stringProp name="HTTPSampler.port">443</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/smcfs/restapi/executeFlow/TCI_Oracle_Downloaded?_loginid=admin&amp;_token=${__P(globalUserToken)}</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">&lt;Shipment ShipNode=&quot;${ShipNode}&quot; ShipmentNo=&quot;${ShipmentNumber}&quot; StatusCode=&quot;1&quot; OrderNo=&quot;${OrderNumber}&quot; SellerOrganizationCode=&quot;TITAN-JEWELLERY&quot;/&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Downloaded at poss" enabled="true">
+          <stringProp name="HTTPSampler.domain">titan-preprod-1.oms.supply-chain.ibm.com</stringProp>
+          <stringProp name="HTTPSampler.port">443</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/smcfs/restapi/executeFlow/TCI_Oracle_Downloaded?_loginid=admin&amp;_token=${__P(globalUserToken)}</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">&lt;Shipment ShipNode=&quot;HMTR&quot; ShipmentNo=&quot;100000418&quot; StatusCode=&quot;1&quot; OrderNo=&quot;TitanPerfT1742368857884&quot; SellerOrganizationCode=&quot;TITAN-JEWELLERY&quot;/&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+      </hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="E2E_Create_Delivered" enabled="false">
+        <intProp name="ThreadGroup.num_threads">1</intProp>
+        <intProp name="ThreadGroup.ramp_time">1</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">10</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+          <collectionProp name="HeaderManager.headers">
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Content-Type</stringProp>
+              <stringProp name="Header.value">application/xml</stringProp>
+            </elementProp>
+          </collectionProp>
+        </HeaderManager>
+        <hashTree/>
+        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV Data Set Config" enabled="true">
+          <stringProp name="filename">D:/Install/jmeter/apache-jmeter-5.6.3/bin/OrderNumber,ShipmentNumber,ShipNode.txt</stringProp>
+          <stringProp name="fileEncoding">UTF-8</stringProp>
+          <stringProp name="variableNames">OrderNumber,ShipmentNumber,ShipNode</stringProp>
+          <boolProp name="ignoreFirstLine">true</boolProp>
+          <stringProp name="delimiter">,</stringProp>
+          <boolProp name="quotedData">false</boolProp>
+          <boolProp name="recycle">true</boolProp>
+          <boolProp name="stopThread">false</boolProp>
+          <stringProp name="shareMode">shareMode.all</stringProp>
+        </CSVDataSet>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Shipemnt Pack Update" enabled="true">
+          <stringProp name="HTTPSampler.domain">titan-preprod-1.oms.supply-chain.ibm.com</stringProp>
+          <stringProp name="HTTPSampler.port">443</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/smcfs/restapi/executeFlow/TITAN_ReceiveOracleStatusUpdates?_loginid=admin&amp;_token=${__P(globalUserToken)}</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">&lt;Shipment ShipNode=&quot;${ShipNode}&quot; ShipmentNo=&quot;${ShipmentNumber}&quot; StatusCode=&quot;4&quot; OrderNo=&quot;${OrderNumber}&quot; StatusDateTimesDateTime=&quot;&quot;&gt;&#xd;
+&lt;Containers&gt;&#xd;
+&lt;Container ContainerLength=&quot;15.25&quot; ContainerWidth=&quot;10.35&quot; ContainerHeight=&quot;12.50&quot; ActualWeight=&quot;250.25&quot;/&gt;&#xd;
+&lt;/Containers&gt;&#xd;
+&lt;/Shipment&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Flow Control Action" enabled="true">
+          <intProp name="ActionProcessor.action">1</intProp>
+          <intProp name="ActionProcessor.target">0</intProp>
+          <stringProp name="ActionProcessor.duration">5000</stringProp>
+        </TestAction>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="AWB Update " enabled="true">
+          <stringProp name="HTTPSampler.domain">titan-preprod-1.oms.supply-chain.ibm.com</stringProp>
+          <stringProp name="HTTPSampler.port">443</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/smcfs/restapi/executeFlow/TITAN_FareyeAWBNoReceive?_loginid=admin&amp;_token=${__P(globalUserToken)}</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">&lt;Shipment AirwayBillNo=&quot;${AirwayBillNo}&quot; DocumentType=&quot;0001&quot; EnterpriseCode=&quot;TITAN-JEWELLERY&quot; ShipNode=&quot;${ShipNode}&quot; ShipmentNo=&quot;${ShipmentNumber}&quot;&gt;&#xd;
+	&lt;Extn ExtnAirwayBillNo=&quot;${AirwayBillNo}&quot; ExtnAreaCode=&quot;BLR&quot; ExtnBDReferenceNumber=&quot;102276977&quot; ExtnServiceCenter=&quot;NLM&quot; ExtnTrackingNoUrl=&quot;&#xd;
+https://trackdev.fareye.co/tracking?JO7pR1rSr10p90ZGnR6RVyuvehZBwFCSm2JFeBDAFa7oHvoeys38/gep2whXDwKIkod5zg==#/&quot;/&gt;&#xd;
+&lt;/Shipment&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Flow Control Action" enabled="true">
+          <intProp name="ActionProcessor.action">1</intProp>
+          <intProp name="ActionProcessor.target">0</intProp>
+          <stringProp name="ActionProcessor.duration">5000</stringProp>
+        </TestAction>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Shipemnt StoreInvoice Update" enabled="true">
+          <stringProp name="HTTPSampler.domain">titan-preprod-1.oms.supply-chain.ibm.com</stringProp>
+          <stringProp name="HTTPSampler.port">443</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/smcfs/restapi/executeFlow/TITAN_ReceiveOracleStatusUpdates?_loginid=admin&amp;_token=${__P(globalUserToken)}</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">&lt;Shipment ShipNode=&quot;${ShipNode}&quot; ShipmentNo=&quot;${ShipmentNumber}&quot; StatusCode=&quot;19&quot; OrderNo=&quot;${OrderNumber}&quot; StatusDateTime=&quot;2018-06-11T02:00:00&quot; SellerOrganizationCode=&quot;TITAN-JEWELLERY&quot;/&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Flow Control Action" enabled="true">
+          <intProp name="ActionProcessor.action">1</intProp>
+          <intProp name="ActionProcessor.target">0</intProp>
+          <stringProp name="ActionProcessor.duration">5000</stringProp>
+        </TestAction>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Shipemnt Shipped Update" enabled="true">
+          <stringProp name="HTTPSampler.domain">titan-preprod-1.oms.supply-chain.ibm.com</stringProp>
+          <stringProp name="HTTPSampler.port">443</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/smcfs/restapi/executeFlow/TITAN_ReceiveOracleStatusUpdates?_loginid=admin&amp;_token=${__P(globalUserToken)}</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">&lt;Shipment ShipNode=&quot;${ShipNode}&quot; ShipmentNo=&quot;${ShipmentNumber}&quot; StatusCode=&quot;5&quot; OrderNo=&quot;${OrderNumber}&quot; SellerOrganizationCode=&quot;TITAN-JEWELLERY&quot;/&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Flow Control Action" enabled="true">
+          <intProp name="ActionProcessor.action">1</intProp>
+          <intProp name="ActionProcessor.target">0</intProp>
+          <stringProp name="ActionProcessor.duration">5000</stringProp>
+        </TestAction>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="In Transit" enabled="true">
+          <stringProp name="HTTPSampler.domain">titan-preprod-1.oms.supply-chain.ibm.com</stringProp>
+          <stringProp name="HTTPSampler.port">443</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/smcfs/restapi/executeFlow/TITAN_FarEyeTrackShipments?_loginid=admin&amp;_token=${__P(globalUserToken)}</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&#xd;
+&lt;Shipment AirwayBillNo=&quot;${AirwayBillNo}&quot; BaseDropStatus=&quot;1400.400&quot;&#xd;
+    DocumentType=&quot;0001&quot; SellerOrganizationCode=&quot;TITAN-JEWELLERY&quot; ShipNode=&quot;${ShipNode}&quot; ShipmentNo=&quot;${ShipmentNumber}&quot;/&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Flow Control Action" enabled="true">
+          <intProp name="ActionProcessor.action">1</intProp>
+          <intProp name="ActionProcessor.target">0</intProp>
+          <stringProp name="ActionProcessor.duration">5000</stringProp>
+        </TestAction>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Out For Delivery" enabled="true">
+          <stringProp name="HTTPSampler.domain">titan-preprod-1.oms.supply-chain.ibm.com</stringProp>
+          <stringProp name="HTTPSampler.port">443</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/smcfs/restapi/executeFlow/TITAN_FarEyeTrackShipments?_loginid=admin&amp;_token=${__P(globalUserToken)}</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&#xd;
+&lt;Shipment AirwayBillNo=&quot;${AirwayBillNo}&quot; BaseDropStatus=&quot;1400.400.50&quot;&#xd;
+    DocumentType=&quot;0001&quot; SellerOrganizationCode=&quot;TITAN-JEWELLERY&quot; ShipNode=&quot;${ShipNode}&quot; ShipmentNo=&quot;${ShipmentNumber}&quot;/&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Flow Control Action" enabled="true">
+          <intProp name="ActionProcessor.action">1</intProp>
+          <intProp name="ActionProcessor.target">0</intProp>
+          <stringProp name="ActionProcessor.duration">5000</stringProp>
+        </TestAction>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Shipemnt Delivered" enabled="true">
+          <stringProp name="HTTPSampler.domain">titan-preprod-1.oms.supply-chain.ibm.com</stringProp>
+          <stringProp name="HTTPSampler.port">443</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/smcfs/restapi/executeFlow/TITAN_FarEyeTrackShipments?_loginid=admin&amp;_token=${__P(globalUserToken)}</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&#xd;
+&lt;Shipment AirwayBillNo=&quot;${AirwayBillNo}&quot; BaseDropStatus=&quot;1500&quot;&#xd;
+    DocumentType=&quot;0001&quot; SellerOrganizationCode=&quot;TITAN&quot; ShipNode=&quot;${ShipNode}&quot; ShipmentNo=&quot;${ShipmentNumber}&quot;/&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+      </hashTree>
+      <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+      <ResultCollector guiclass="StatVisualizer" testclass="ResultCollector" testname="Aggregate Report" enabled="true">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+      <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report" enabled="true">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+      <ResultCollector guiclass="TableVisualizer" testclass="ResultCollector" testname="View Results in Table" enabled="true">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
